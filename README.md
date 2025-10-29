@@ -1,26 +1,33 @@
-# Persian-Poem-Generator-PPG-
+# Persian-Poem-Generator-PPG
+
 This repo trains a tiny GPT-style language model on Persian poems, using the Chronological Persian Poetry Dataset.
 
+---
 
+The notebook first loads and cleans the Persian poetry dataset automatically,  
+normalizing characters (for example, converting `ي` to `ی` and `ك` to `ک`) and removing diacritics, tatweel, and unnecessary spaces.
 
-⸻
+Next, it applies **SentencePiece tokenization** using a unigram subword model,  
+which helps the GPT learn meaningful word fragments rather than individual characters.
 
+The model itself is a small **Transformer model** consisting of token and positional embeddings,  
+multi-head self-attention layers, feed-forward networks, and layer normalization.  
+It uses causal masking so that the model can only attend to previous tokens when predicting the next one.
 
-The notebook first loads and cleans the Persian poetry dataset automatically, normalizing characters (for example, converting ي to ی and ك to ک) and removing diacritics, tatweel, and unnecessary spaces.
-Next, it applies SentencePiece tokenization using a unigram subword model, which helps the GPT learn meaningful word fragments rather than individual characters.
+During training, the model learns to predict the next token in a sequence using the CrossEntropy loss.  
+Optimization is done with AdamW, and the learning rate follows a cosine decay schedule with warmup.  
+The notebook also uses mixed precision (AMP) for faster training and gradient clipping for numerical stability.
 
-The model itself is a small Transformer (mini-GPT) consisting of token and positional embeddings, multi-head self-attention layers, feed-forward networks, and layer normalization. It uses causal masking so that the model can only attend to previous tokens when predicting the next one.
+Finally, in the generation stage, the trained model produces new Persian verses one token at a time,  
+starting from a short seed phrase (e.g., “به”).  
+It uses a combination of temperature scaling, top-k, and top-p (nucleus) sampling  
+to create smoother, more natural, and diverse poetic lines.
 
-During training, the model learns to predict the next token in a sequence using the CrossEntropy loss. Optimization is done with AdamW, and the learning rate follows a cosine decay schedule with warmup. The notebook also uses mixed precision (AMP) for faster training and gradient clipping for numerical stability.
+---
 
-Finally, in the generation stage, the trained model produces new Persian verses one token at a time, starting from a short seed phrase (e.g., “به”). It uses a combination of temperature scaling, top-k, and top-p (nucleus) sampling to create smoother, more natural, and diverse poetic lines.
-
-
-This is the sample output :
-
+### Sample Output
+""
 به برام آرد
-
-
 از بر دل ما هر خاک بر آرد آرد
 از که او بران نورد و شد به بر سرم
 تا به ساقی را به این که خود بر آرد
@@ -36,3 +43,4 @@ This is the sample output :
 ز او گردد از کوه گل آید که نیست
 ز آن شود چه کوه بر دیده بیش و جان بیش
 ز تا پرده بر جا
+""
