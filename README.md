@@ -19,7 +19,8 @@ Finally, in the generation stage, the trained model produces new Persian verses 
 This is the sample output :
 
 به برام آرد
-چو چشم از در بسیا شمع است شمع خویش
+
+
 از بر دل ما هر خاک بر آرد آرد
 از که او بران نورد و شد به بر سرم
 تا به ساقی را به این که خود بر آرد
